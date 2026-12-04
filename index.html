@@ -24,12 +24,32 @@
         }
 
         header {
-            margin-bottom: 1rem;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 1.25rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .project-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #222222;
+        }
+
+        .project-description p + p {
+            margin-top: 0.5rem;
         }
 
         .lang-toggle {
+            background: none;
+            border: none;
             color: #111111;
             text-decoration: underline;
+            font-family: inherit;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
@@ -53,7 +73,7 @@
             width: 100%;
             max-width: 100%;
             height: auto;
-            max-height: 78vh;
+            max-height: 70vh;
             object-fit: contain;
             display: block;
             border-radius: 4px;
@@ -79,7 +99,11 @@
 <body>
 
     <header>
-        <a href="#fr" id="langLink" class="lang-toggle">Français</a>
+        <div class="project-description">
+            <p id="descEn">An anonymous, informal, graduate-focused pilot project addressing student food insecurity in the GPE community. Please leave donations in the fishbowl. Give if you can; take if you need.</p>
+            <p id="descFr">Projet pilote anonyme et informel contre l’insécurité alimentaire des étudiant·es aux cycles supérieurs du GPE. Déposez vos dons dans le bocal. Donnez selon vos moyens, prenez selon vos besoins.</p>
+        </div>
+        <button type="button" id="langBtn" class="lang-toggle">Français</button>
     </header>
 
     <main>
@@ -94,34 +118,60 @@
     </main>
 
     <footer>
-        <time datetime="2026-12-04">Updated Dec 4, 2026 Ver 4</time>
+        <time datetime="2026-12-04">Updated Dec 4, 2026 Ver 6</time>
     </footer>
 
     <script>
-        const langLink = document.getElementById('langLink');
-        const posterImg = document.getElementById('posterImg');
-        const donationText = document.getElementById('donationText');
-        let currentLang = 'en';
+        document.addEventListener('DOMContentLoaded', function () {
+            const langBtn = document.getElementById('langBtn');
+            const posterImg = document.getElementById('posterImg');
+            const donationText = document.getElementById('donationText');
+            const descEn = document.getElementById('descEn');
+            const descFr = document.getElementById('descFr');
 
-        langLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            if (currentLang === 'en') {
-                currentLang = 'fr';
-                document.documentElement.lang = 'fr';
-                posterImg.src = 'Holiday In & Out v4_FR.jpg';
-                posterImg.alt = 'Affiche du Projet Entrée et Sortie des Fêtes';
-                donationText.textContent = 'Les dons se trouvent dans le local H1255.43 (Fishbowl)';
-                langLink.textContent = 'English';
-                langLink.href = '#en';
-            } else {
-                currentLang = 'en';
-                document.documentElement.lang = 'en';
-                posterImg.src = 'Holiday In & Out v3.jpg';
-                posterImg.alt = 'Holidays In & Out Project Poster';
-                donationText.textContent = 'Donations are in H1255.43 (Fishbowl)';
-                langLink.textContent = 'Français';
-                langLink.href = '#fr';
-            }
+            let currentLang = 'en';
+
+            const content = {
+                en: {
+                    imgSrc: 'Holiday In & Out v3.jpg',
+                    imgAlt: 'Holidays In & Out Project Poster',
+                    donation: 'Donations are in H1255.43 (Fishbowl)',
+                    btnLabel: 'Français'
+                },
+                fr: {
+                    imgSrc: 'Holiday In & Out v4_FR.jpg',
+                    imgAlt: 'Affiche du Projet Entrée et Sortie des Fêtes',
+                    donation: 'Les dons se trouvent dans le local H1255.43 (Fishbowl)',
+                    btnLabel: 'English'
+                }
+            };
+
+            // Fallback in case the French image filename differs on the server
+            posterImg.addEventListener('error', function () {
+                if (currentLang === 'fr' && posterImg.src.includes('v4_FR.jpg')) {
+                    console.warn('French poster (Holiday In & Out v4_FR.jpg) not found. Check exact filename/case in repository.');
+                }
+            });
+
+            langBtn.addEventListener('click', function () {
+                currentLang = currentLang === 'en' ? 'fr' : 'en';
+                const active = content[currentLang];
+
+                document.documentElement.lang = currentLang;
+                posterImg.src = encodeURI(active.imgSrc);
+                posterImg.alt = active.imgAlt;
+                donationText.textContent = active.donation;
+                langBtn.textContent = active.btnLabel;
+
+                // Highlight active language paragraph while keeping both visible
+                if (currentLang === 'fr') {
+                    descFr.style.fontWeight = '600';
+                    descEn.style.fontWeight = '400';
+                } else {
+                    descEn.style.fontWeight = '600';
+                    descFr.style.fontWeight = '400';
+                }
+            });
         });
     </script>
 
