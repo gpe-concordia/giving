@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holidays In & Out Project | Projet Entrée et Sortie des Fêtes</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #111111;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        header {
+            margin-bottom: 1rem;
+        }
+
+        .lang-toggle {
+            color: #111111;
+            text-decoration: underline;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .lang-toggle:hover {
+            color: #555555;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 78vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .donation-info {
+            margin-top: 1rem;
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-align: center;
+            color: #111111;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0.75rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            color: #777777;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#fr" id="langLink" class="lang-toggle">Français</a>
+    </header>
+
+    <main>
+        <!-- Ensure both image filenames match what you upload to your repository -->
+        <img 
+            id="posterImg"
+            src="Holiday In & Out v3.jpg" 
+            alt="Holidays In & Out Project Poster" 
+            class="poster"
+        >
+        <p id="donationText" class="donation-info">Donations are in H1255.43 (Fishbowl)</p>
+    </main>
+
+    <footer>
+        <time datetime="2026-12-04">Updated Dec 4, 2026 Ver 4</time>
+    </footer>
+
+    <script>
+        const langLink = document.getElementById('langLink');
+        const posterImg = document.getElementById('posterImg');
+        const donationText = document.getElementById('donationText');
+        let currentLang = 'en';
+
+        langLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (currentLang === 'en') {
+                currentLang = 'fr';
+                document.documentElement.lang = 'fr';
+                posterImg.src = 'Holiday In & Out v3_FR.jpg';
+                posterImg.alt = 'Affiche du Projet Entrée et Sortie des Fêtes';
+                donationText.textContent = 'Les dons se trouvent dans le local H1255.43 (Fishbowl)';
+                langLink.textContent = 'English';
+                langLink.href = '#en';
+            } else {
+                currentLang = 'en';
+                document.documentElement.lang = 'en';
+                posterImg.src = 'Holiday In & Out v3.jpg';
+                posterImg.alt = 'Holidays In & Out Project Poster';
+                donationText.textContent = 'Donations are in H1255.43 (Fishbowl)';
+                langLink.textContent = 'Français';
+                langLink.href = '#fr';
+            }
+        });
+    </script>
+
+</body>
+</html>
